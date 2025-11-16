@@ -1,0 +1,102 @@
+/* 🔹 Container do fundo */
+.register-container {
+  width: 100%;
+  height: 100vh;
+  background: #f3f6fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* 🔹 Card central */
+.register-box {
+  width: 420px;
+  background: white;
+  padding: 45px;
+  border-radius: 16px;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 🔹 Título */
+.register-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: #1b2e4a;
+  margin-bottom: 25px;
+}
+
+/* 🔹 Formulário */
+.register-form {
+  width: 100%;
+}
+
+/* 🔹 Campo individual */
+.register-field {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f2f4f8;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* Ícones */
+.register-field img {
+  width: 22px;
+  opacity: 0.7;
+}
+
+/* Input */
+.register-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  color: #1b2e4a;
+}
+
+/* Botão principal */
+.register-button {
+  width: 100%;
+  background: #1b2e4a;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-top: 10px;
+}
+
+.register-button:hover {
+  background: #2c4569;
+}
+
+/* Links */
+.register-links {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+  color: #1b2e4a;
+}
+
+.register-links a {
+  color: #2a6df1;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.register-logo{
+    width: 160px;
+    margin-bottom: 20px;
+    user-select: none;
+}

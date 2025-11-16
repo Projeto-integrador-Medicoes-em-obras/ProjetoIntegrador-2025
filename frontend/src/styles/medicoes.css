@@ -1,0 +1,29 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  padding: 10px;
+}
+
+.table td {
+  padding: 10px;
+  background: white;
+  border-bottom: 1px solid #eee;
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: white;
+}
+
+.status.pendente {
+  background: orange;
+}
+
+.status.concluido {
+  background: green;
+}
