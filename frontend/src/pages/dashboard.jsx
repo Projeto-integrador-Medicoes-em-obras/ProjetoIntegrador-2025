@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useEffect, useState } from "react";
 import api from "../api";
 import "../styles/dashboard.css";
@@ -169,3 +170,17 @@ export default function Dashboard() {
     </div>
   );
 }
+=======
+import { Link } from 'react-router-dom'
+
+export default function Dashboard() {
+  return (
+    <div style={{ padding: 20 }}>
+      <h1>Dashboard</h1>
+      <Link to="/clientes"><button>Gerenciar Clientes</button></Link>
+      <Link to="/enderecos"><button>Gerenciar Endereços</button></Link>
+      <Link to="/medicoes"><button>Gerenciar Medições</button></Link>
+    </div>
+  )
+}
+>>>>>>> 4862de7bfa527678ecd78ecbd2412ced816ce68e

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Router } from 'express';
 import auth from '../middlewares/authMiddleware.js';
 import {
@@ -32,3 +33,24 @@ router.delete('/:id', auth, excluirMedicao);
 
 // EXPORTA AS ROTAS
 export default router;
+=======
+import { Router } from 'express'
+import auth from '../middlewares/authMiddleware.js'
+import {
+  criarMedicao,
+  listarMedicoes,
+  editarMedicao,
+  excluirMedicao,
+  atualizarStatus
+} from '../controllers/medicaoController.js'
+
+const router = Router()
+
+router.get('/', auth, listarMedicoes)
+router.post('/', auth, criarMedicao)
+router.put('/:id', auth, editarMedicao)
+router.delete('/:id', auth, excluirMedicao)
+router.patch('/:id/status', auth, atualizarStatus)
+
+export default router
+>>>>>>> 4862de7bfa527678ecd78ecbd2412ced816ce68e

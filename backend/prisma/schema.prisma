@@ -14,8 +14,14 @@ model Empresa {
   telefone String
   email    String   @unique
   senha    String
+<<<<<<< HEAD
   licenca  String   @unique @db.VarChar(4)
   clientes Cliente[]
+=======
+  clientes Cliente[]
+  funcionarios Funcionario[]
+  produto Produto[]
+>>>>>>> 4862de7bfa527678ecd78ecbd2412ced816ce68e
 }
 
 model Cliente {
@@ -24,10 +30,16 @@ model Cliente {
   telefone   String
   observacao String?
   empresaId  Int
+<<<<<<< HEAD
 
   empresa    Empresa    @relation(fields: [empresaId], references: [id])
   enderecos  Endereco[]
   medicoes   Medicao[] 
+=======
+  empresa    Empresa    @relation(fields: [empresaId], references: [id])
+  enderecos  Endereco[]
+  medicoes   Medicao[]
+>>>>>>> 4862de7bfa527678ecd78ecbd2412ced816ce68e
 }
 
 model Endereco {
@@ -37,23 +49,66 @@ model Endereco {
   cidade     String
   cep        String
   clienteId  Int
+<<<<<<< HEAD
 
   cliente    Cliente  @relation(fields: [clienteId], references: [id], onDelete: Cascade)
   medicoes   Medicao[]
 }
 
+=======
+  cliente    Cliente  @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  medicoes Medicao[]
+}
+enum statusMedicao{
+  PENDENTE
+  CONCLUIDO
+}
+>>>>>>> 4862de7bfa527678ecd78ecbd2412ced816ce68e
 model Medicao {
   id           Int      @id @default(autoincrement())
   clienteId    Int
   enderecoId   Int
+<<<<<<< HEAD
   dataAgendada DateTime
   status       String   @default("pendente")
+=======
+  dataAgendada DateTime?
+  status       statusMedicao   @default(PENDENTE)
+>>>>>>> 4862de7bfa527678ecd78ecbd2412ced816ce68e
   altura       Float?
   largura      Float?
   observacao   String?
   descricao    String?
   imagem       String?
 
+<<<<<<< HEAD
   cliente      Cliente  @relation(fields: [clienteId], references: [id], onDelete: Cascade)
   endereco     Endereco @relation(fields: [enderecoId], references: [id], onDelete: Cascade)
 }
+=======
+  cliente      Cliente  @relation(fields: [clienteId], references: [id])
+  endereco     Endereco @relation(fields: [enderecoId], references: [id])
+}
+
+model Funcionario {
+  id              Int       @id @default(autoincrement())
+  nome            String
+  cpf             String    @unique
+  email           String    @unique
+  senha           String
+  cargo           String
+  empresaId       Int
+  empresa         Empresa   @relation(fields: [empresaId], references: [id])
+}
+
+model Produto {
+  id          Int      @id @default(autoincrement())
+  nome        String
+  descricao   String?
+  preco       Float
+  empresaId   Int
+  empresa     Empresa  @relation(fields: [empresaId], references: [id])
+}
+
+
+>>>>>>> 4862de7bfa527678ecd78ecbd2412ced816ce68e
