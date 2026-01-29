@@ -1,10 +1,168 @@
-* {
+:root {
+  --primary: #0d3b66;
+  --primary-dark: #082645;
+  --secondary: #f8961e;
+  --secondary-dark: #f3722c;
+  --danger: #e63946;
+  --success: #2f9e44;
+
+  --bg-page: #f4f6fb;
+  --bg-card: #ffffff;
+
+  --text-main: #1f2933;
+  --text-muted: #6b7280;
+
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+/* RESET BÁSICO */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
   margin: 0;
-  background: #f4f6fb;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+}
+
+/* LINKS */
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* BOTÕES BASE */
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary,
+button.btn-primary {
+  background: var(--secondary);
+  color: #fff;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 18px rgba(248, 150, 30, 0.35);
+  transition: background 0.15s ease, transform 0.1s ease,
+    box-shadow 0.15s ease;
+}
+
+.btn-primary:hover,
+button.btn-primary:hover {
+  background: var(--secondary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(248, 150, 30, 0.45);
+}
+
+.btn-secondary,
+button.btn-secondary {
+  background: #e5ecff;
+  color: var(--primary);
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 500;
+  border: 1px solid rgba(13, 59, 102, 0.1);
+}
+
+/* TÍTULOS DE PÁGINA GENÉRICOS */
+.page-container {
+  padding: 32px 40px;
+}
+
+.page-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin: 0 0 20px;
+  color: var(--primary-dark);
+}
+
+/* CARDS GENÉRICOS */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+/* TABELAS GENÉRICAS */
+.table-wrapper {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background: var(--bg-card);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table thead {
+  background: #f1f4ff;
+}
+
+.table th,
+.table td {
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.table th {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.table tbody tr:nth-child(even) {
+  background: #fafbff;
+}
+
+.table tbody tr:hover {
+  background: #edf2ff;
+}
+
+/* BADGES */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.badge-success {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.badge-warning {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.badge-danger {
+  background: #fee2e2;
+  color: #b91c1c;
 }

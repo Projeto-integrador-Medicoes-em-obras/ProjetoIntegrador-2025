@@ -8,26 +8,32 @@ datasource db {
 }
 
 model Empresa {
-  id       Int      @id @default(autoincrement())
-  nome     String
-  cnpj     String   @unique
-  telefone String
-  email    String   @unique
-  senha    String
-  licenca  String   @unique @db.VarChar(4)
-  clientes Cliente[]
+  id        Int       @id @default(autoincrement())
+  nome      String
+  cnpj      String    @unique
+  telefone  String
+  email     String    @unique
+  senha     String
+  licenca   String    @unique @db.VarChar(4)
+
+  clientes  Cliente[]
+  produtos  Produto[]
+  medicoes  Medicao[]
+
+  passwordResetTokens PasswordResetToken[]
 }
 
 model Cliente {
   id         Int        @id @default(autoincrement())
   nome       String
   telefone   String
+  cpf        String     @unique
   observacao String?
   empresaId  Int
 
-  empresa    Empresa    @relation(fields: [empresaId], references: [id])
+  empresa    Empresa    @relation(fields: [empresaId], references: [id], onDelete: Cascade)
   enderecos  Endereco[]
-  medicoes   Medicao[] 
+  medicoes   Medicao[]
 }
 
 model Endereco {
@@ -42,18 +48,45 @@ model Endereco {
   medicoes   Medicao[]
 }
 
+model Produto {
+  id          Int       @id @default(autoincrement())
+  nome        String
+  empresaId   Int
+
+  empresa     Empresa   @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  medicoes    Medicao[]
+}
+
 model Medicao {
-  id           Int      @id @default(autoincrement())
+  id           Int       @id @default(autoincrement())
   clienteId    Int
+  empresaId    Int
   enderecoId   Int
+  produtoId    Int?
+
   dataAgendada DateTime
-  status       String   @default("pendente")
+  status       String     @default("pendente")
   altura       Float?
   largura      Float?
   observacao   String?
   descricao    String?
-  imagem       String?
 
-  cliente      Cliente  @relation(fields: [clienteId], references: [id], onDelete: Cascade)
-  endereco     Endereco @relation(fields: [enderecoId], references: [id], onDelete: Cascade)
+
+  cliente      Cliente   @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  endereco     Endereco  @relation(fields: [enderecoId], references: [id], onDelete: Cascade)
+
+  empresa      Empresa   @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+
+  produto      Produto?  @relation(fields: [produtoId], references: [id])
+}
+model PasswordResetToken {
+  id        Int      @id @default(autoincrement())
+  tokenHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  empresaId Int
+
+  empresa   Empresa   @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
 }

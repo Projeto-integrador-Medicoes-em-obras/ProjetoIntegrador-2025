@@ -1,6 +1,7 @@
 import { PrismaClient } from '@prisma/client'
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
+import { validarCNPJ } from '../utils/validaCnpj.js'
 
 const prisma = new PrismaClient()
 
@@ -18,15 +19,24 @@ export const registerEmpresa = async (req, res) => {
   const cnpjLimpo = cnpj.replace(/\D/g, "");
   const telefoneLimpo = telefone.replace(/\D/g, "");
 
-  if (cnpjLimpo.length !== 14) {
-    return res.status(400).json({ erro: "O CNPJ deve conter 14 números." });
+  //  validação REAL do CNPJ (dígitos verificadores)
+  if (!validarCNPJ(cnpjLimpo)) {
+    return res.status(400).json({ erro: "CNPJ inválido." });
   }
 
   const licenca = gerarLicenca();
-
   const senhaHash = await bcrypt.hash(senha, 8);
 
   try {
+    // checagem amigável antes de criar (evita erro feio do Prisma)
+    const jaExiste = await prisma.empresa.findUnique({
+      where: { cnpj: cnpjLimpo }
+    });
+
+    if (jaExiste) {
+      return res.status(400).json({ erro: "CNPJ já cadastrado." });
+    }
+
     const empresa = await prisma.empresa.create({
       data: {
         nome,
@@ -40,15 +50,20 @@ export const registerEmpresa = async (req, res) => {
 
     return res.status(201).json({
       mensagem: "Empresa cadastrada com sucesso!",
-      licenca: empresa.licenca // <--- AQUI
+      licenca: empresa.licenca
     });
 
   } catch (error) {
     console.error("Erro ao cadastrar empresa", error);
+
+    // se cair no unique (email/licenca/cnpj), devolve msg melhor
+    if (error.code === "P2002") {
+      return res.status(400).json({ erro: "Dados já cadastrados (CNPJ/email/licença)." });
+    }
+
     return res.status(400).json({ erro: error.message });
   }
 };
-
 
 export const loginEmpresa = async (req, res) => {
   const { cnpj, senha, licenca } = req.body;
@@ -57,8 +72,11 @@ export const loginEmpresa = async (req, res) => {
     return res.status(400).json({ erro: "CNPJ, senha e licença são obrigatórios" });
   }
 
+  //  buscar pelo cnpj limpo (porque você salva limpo)
+  const cnpjLimpo = cnpj.replace(/\D/g, "");
+
   const empresa = await prisma.empresa.findUnique({
-    where: { cnpj },
+    where: { cnpj: cnpjLimpo },
   });
 
   if (!empresa) {

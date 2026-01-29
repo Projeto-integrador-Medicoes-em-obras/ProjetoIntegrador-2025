@@ -1,3 +1,4 @@
+
 import { NavLink } from "react-router-dom";
 import "../styles/layout.css";
 
@@ -50,8 +51,29 @@ export default function Sidebar() {
           }
         >
           <span>📏</span>
-          <span>Medições</span>
+          <span>Agendar Medições</span>
         </NavLink>
+
+        {/* 🔵 NOVA OPÇÃO: Medições Concluídas */}
+        <NavLink
+          to="/medicoes/concluidas"
+          className={({ isActive }) =>
+            "sidebar-item" + (isActive ? " active" : "")
+          }
+        >
+          <span>📘</span>
+          <span>Medições Concluídas</span>
+        </NavLink>
+        <NavLink
+  to="/produtos"
+  className={({ isActive }) =>
+    "sidebar-item" + (isActive ? " active" : "")
+  }
+>
+  <span>📦</span>
+  <span>Produtos</span>
+</NavLink>
+
       </nav>
     </aside>
   );

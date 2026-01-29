@@ -1,71 +1,102 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import api from "../api";
 import "../styles/clientes.css";
 
 export default function Clientes() {
   const [clientes, setClientes] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  async function carregarClientes() {
-    try {
-      const res = await api.get("/clientes");
-      setClientes(res.data);
-    } catch (err) {
-      alert("Erro ao listar clientes");
-    }
-    setLoading(false);
-  }
+  const [busca, setBusca] = useState("");
 
   useEffect(() => {
-    carregarClientes();
+    carregar();
   }, []);
+
+  async function carregar() {
+    try {
+      const res = await api.get("/clientes");
+      setClientes(res.data || []);
+    } catch (err) {
+      console.error("Erro ao carregar clientes:", err);
+    }
+  }
+
+  async function excluirCliente(id) {
+    if (!window.confirm("Tem certeza que deseja excluir este cliente?")) return;
+
+    try {
+      await api.delete(`/clientes/${id}`);
+      alert("Cliente excluído com sucesso!");
+      carregar();
+    } catch (err) {
+      alert("Erro ao excluir cliente. Verifique vínculos existentes.");
+    }
+  }
+
+  // 🔍 filtro simples
+  const clientesFiltrados = useMemo(() => {
+    const q = busca.toLowerCase();
+    return clientes.filter(
+      (c) =>
+        c.nome.toLowerCase().includes(q) ||
+        (c.telefone || "").includes(q)
+    );
+  }, [clientes, busca]);
 
   return (
     <div className="page-container">
-      <h1>Clientes</h1>
+      <h2 className="page-title">Clientes</h2>
 
-      <button
-        className="btn-primary"
-        onClick={() => (window.location.href = "/clientes/novo")}
-      >
-        + Novo Cliente
-      </button>
+      {/* ações topo */}
+      <div className="top-actions">
+        <input
+          type="text"
+          className="search-input"
+          placeholder="Buscar por nome ou telefone..."
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+        />
 
-      {loading && <p>Carregando...</p>}
+        <Link to="/clientes/novo">
+          <button className="btn-primary">Cadastrar Novo Cliente</button>
+        </Link>
+      </div>
 
-      {!loading && clientes.length === 0 && (
-        <p>Nenhum cliente cadastrado.</p>
-      )}
+      <div className="list-container">
+        {clientesFiltrados.length === 0 ? (
+          <p className="empty-text">Nenhum cliente encontrado.</p>
+        ) : (
+          <table className="list-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
 
-      <div className="clientes-list">
-        {clientes.map((c) => (
-          <div key={c.id} className="cliente-card">
-            <h3>{c.nome}</h3>
-            <p>Telefone: {c.telefone}</p>
-            <p>Endereço: {c.enderecos?.[0]?.logradouro}</p>
+            <tbody>
+              {clientesFiltrados.map((cli) => (
+                <tr key={cli.id}>
+                  <td>{cli.nome}</td>
+                  <td>{cli.telefone || "-"}</td>
+                  <td className="acoes">
+                    <Link to={`/clientes/editar/${cli.id}`}>
+                      <button className="btn-edit">Editar</button>
+                    </Link>
 
-            <div className="card-buttons">
-              <button
-                className="btn-edit"
-                onClick={() => (window.location.href = `/clientes/editar/${c.id}`)}
-              >
-                Editar
-              </button>
-
-              <button
-                className="btn-delete"
-                onClick={async () => {
-                  if (confirm("Deseja remover este cliente?")) {
-                    await api.delete(`/clientes/${c.id}`);
-                    carregarClientes();
-                  }
-                }}
-              >
-                Excluir
-              </button>
-            </div>
-          </div>
-        ))}
+                    <button
+                      className="btn-delete"
+                      onClick={() => excluirCliente(cli.id)}
+                      title="Excluir cliente"
+                    >
+                      🗑️
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
     </div>
   );
